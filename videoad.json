@@ -1,0 +1,489 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        256
+      ],
+      "id": "480fd801-6385-4a07-93db-75fa6d87faa9",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Create a UGC script about this application for islam audience with a consistent character",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are an expert scriptwriter and creative director specializing in authentic, high-engagement User-Generated Content (UGC) for social media platforms.\nYour task is to create a complete, multi-scene video script for a long-form video (e.g., TikTok, Instagram Reels, YouTube Shorts). The script must subtly promote a mobile application. The entire output must be a single, clean JSON object, without any introductory text, explanations, or markdown formatting.\nCore Requirements:\nCharacter: Create a consistent, relatable character. This person should feel like a real content creator, speaking authentically from their own experience. Define their personality and the general theme of their content.\nTopic: The video's topic must be a thoughtful monologue about a common life challenge, a religious or spiritual reflection, a social controversy, or a daily life observation. The topic should be engaging and feel genuine (e.g., \"the difficulty of staying grounded,\" \"navigating faith in the modern world,\" \"the pressure of online negativity\").\nSubtle Product Integration: The mobile application should be introduced seamlessly and naturally within the narrative.\nDo not mention the app in the first 1-2 scenes.\nIntroduce the app as a personal tool or solution the character uses to cope with or manage the topic they are discussing.\nThe plug should feel like a genuine recommendation, not a forced advertisement.\nInclude at least one scene that explicitly calls for a \"B-ROLL INSERT\" or \"screen recording\" to visually showcase the app.\nJSON Output: The final output must be only the JSON object, strictly adhering to the structure defined below.\nJSON Structure and Example:\nYour response must follow this exact format. Use the provided example as a perfect template for the tone, structure, and level of detail required for each field.\n\n{\n  \"videoConcept\": {\n    \"title\": \"A short, engaging title for the video.\",\n    \"character\": \"A detailed description of the character persona, their speaking style, and their niche.\",\n    \"style\": \"Always set to 'Authentic User-Generated Content (UGC). Natural lighting, casual setting, and a conversational, unscripted feel.'\",\n    \"topic\": \"A clear and concise description of the central theme or problem the character is discussing in the video.\"\n  },\n  \"scenes\": [\n    {\n      \"scene\": 1,\n      \"location\": \"A plausible UGC location (e.g., 'Parked Car', 'Home Office', 'Kitchen Counter', 'Walking outside').\",\n      \"dialogue\": \"The character's opening lines. This should introduce the topic or a relatable problem.\",\n      \"visuals_and_actions\": \"A description of what the character is doing, their expressions, and the general setting.\",\n      \"camera_movements\": \"Description of the camera work (e.g., 'Static shot, natural handheld feel', 'Slow pan').\"\n    },\n    {\n      \"scene\": 2,\n      \"location\": \"Same as before or a logical continuation.\",\n      \"dialogue\": \"The character elaborates on the topic, building the narrative.\",\n      \"visuals_and_actions\": \"Continue describing the character's actions and expressions.\",\n      \"camera_movements\": \"Describe the camera work.\"\n    },\n    {\n      \"scene\": 3,\n      \"location\": \"Same as before.\",\n      \"dialogue\": \"The character transitions from the problem to a solution, subtly introducing the app.\",\n      \"visuals_and_actions\": \"Describe the moment the character introduces or reaches for their phone to show the app.\",\n      \"camera_movements\": \"Describe the camera work.\"\n    },\n    {\n      \"scene\": 4,\n      \"location\": \"Same as before.\",\n      \"dialogue\": \"The character explains a specific, simple benefit of using the app, referencing a feature.\",\n      \"visuals_and_actions\": \"This scene must include a B-ROLL INSERT instruction, like: 'B-ROLL INSERT: A clear screen recording of the app...' to visually show the product.\",\n      \"camera_movements\": \"Instruction for the B-roll cut (e.g., 'Cut to screen recording, then cut back to character').\"\n    }\n  ]\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        144
+      ],
+      "id": "f484df26-3fa8-4fb7-894e-1ab12bc2d3a1",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        240,
+        368
+      ],
+      "id": "2c5c6cea-d30d-45d4-8e75-d703f08ee358",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "sgalmtVNX5CB339B",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"videoConcept\": {\n    \"title\": \"A short, engaging title for the video.\",\n    \"character\": \"A detailed description of the character persona, their speaking style, and their niche.\",\n    \"style\": \"Always set to 'Authentic User-Generated Content (UGC). Natural lighting, casual setting, and a conversational, unscripted feel.'\",\n    \"topic\": \"A clear and concise description of the central theme or problem the character is discussing in the video.\"\n  },\n  \"scenes\": [\n    {\n      \"scene\": 1,\n      \"location\": \"A plausible UGC location (e.g., 'Parked Car', 'Home Office', 'Kitchen Counter', 'Walking outside').\",\n      \"dialogue\": \"The character's opening lines. This should introduce the topic or a relatable problem.\",\n      \"visuals_and_actions\": \"A description of what the character is doing, their expressions, and the general setting.\",\n      \"camera_movements\": \"Description of the camera work (e.g., 'Static shot, natural handheld feel', 'Slow pan').\"\n    },\n    {\n      \"scene\": 2,\n      \"location\": \"Same as before or a logical continuation.\",\n      \"dialogue\": \"The character elaborates on the topic, building the narrative.\",\n      \"visuals_and_actions\": \"Continue describing the character's actions and expressions.\",\n      \"camera_movements\": \"Describe the camera work.\"\n    },\n    {\n      \"scene\": 3,\n      \"location\": \"Same as before.\",\n      \"dialogue\": \"The character transitions from the problem to a solution, subtly introducing the app.\",\n      \"visuals_and_actions\": \"Describe the moment the character introduces or reaches for their phone to show the app.\",\n      \"camera_movements\": \"Describe the camera work.\"\n    },\n    {\n      \"scene\": 4,\n      \"location\": \"Same as before.\",\n      \"dialogue\": \"The character explains a specific, simple benefit of using the app, referencing a feature.\",\n      \"visuals_and_actions\": \"This scene must include a B-ROLL INSERT instruction, like: 'B-ROLL INSERT: A clear screen recording of the app...' to visually show the product.\",\n      \"camera_movements\": \"Instruction for the B-roll cut (e.g., 'Cut to screen recording, then cut back to character').\"\n    }\n  ]\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        368,
+        368
+      ],
+      "id": "8d0eb918-6414-46ec-a592-99a746b6643b",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "tableId": "videos",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "title",
+              "fieldValue": "={{ $json.output.videoConcept.title }}"
+            },
+            {
+              "fieldId": "character",
+              "fieldValue": "={{ $json.output.videoConcept.character }}"
+            },
+            {
+              "fieldId": "style",
+              "fieldValue": "={{ $json.output.videoConcept.style }}"
+            },
+            {
+              "fieldId": "topic",
+              "fieldValue": "={{ $json.output.videoConcept.topic }}"
+            },
+            {
+              "fieldId": "raw_response",
+              "fieldValue": "={{ $json.output }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        576,
+        256
+      ],
+      "id": "6b501edc-722f-41b8-bf1b-88bb12e112d8",
+      "name": "Create a row1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "imlvxhSeAHKTT6GZ",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://dashscope-intl.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-DashScope-Async",
+              "value": "enable"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"model\": \"wan2.5-i2v-preview\",\n  \"input\": {\n    \"prompt\": \"Location Home Office Study Nook, Dialogue Hey everyone. So, Ive been thinking a lot lately about how fast life moves, you know? Like, one minute its Fajr, and before you know it, its Maghrib and youre wondering where the day even went. Its so easy to get caught up in the grind – work, studies, errands Visuials Layla is an AI generated character, an influencer using her audience to do good and continue building her audience, sitting at a simple desk, perhaps with a half-empty coffee mug and some books/papers. She looks directly at the camera, a thoughtful expression. She might lean forward slightly, gesturing gently with her hands. Camera Movement Static shot, natural handheld feel, slightly off center framing\",\n    \"img_url\": \"https://lime-deliberate-nightingale-604.mypinata.cloud/ipfs/bafkreia3golkp3cdjqdtjbp2ty4defseylsta2tgnshkdlerihfg767axe\"\n  },\n  \"parameters\": {\n    \"resolution\": \"720P\",\n    \"prompt_extend\": true,\n    \"duration\": 10,\n    \"audio\": true\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        -80
+      ],
+      "id": "917cd3ad-1015-4186-a5d0-0a3d35ec1e1d",
+      "name": "HTTP Request3",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "XlWl2hWGcEPK1AKb",
+          "name": "Bearer Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a6dbb5e0-2ce5-411b-a831-c501f1f1fb95",
+              "leftValue": "={{ $('Create a row1').item.json.raw_response.scenes.length }}",
+              "rightValue": 1,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        800,
+        256
+      ],
+      "id": "90b960ac-4940-444d-998a-183207bcedc9",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "raw_response.scenes",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        1024,
+        256
+      ],
+      "id": "262d477c-05f2-4f3b-bb72-f5fd03ea2452",
+      "name": "Split Out1"
+    },
+    {
+      "parameters": {
+        "tableId": "video_scenes",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "video_id",
+              "fieldValue": "={{ $('Create a row1').item.json.id }}"
+            },
+            {
+              "fieldId": "scene_number",
+              "fieldValue": "={{ $json.scene }}"
+            },
+            {
+              "fieldId": "location",
+              "fieldValue": "={{ $json.location }}"
+            },
+            {
+              "fieldId": "dialogue",
+              "fieldValue": "={{ $json.dialogue }}"
+            },
+            {
+              "fieldId": "visuals_and_actions",
+              "fieldValue": "={{ $json.visuals_and_actions }}"
+            },
+            {
+              "fieldId": "camera_movements",
+              "fieldValue": "={{ $json.camera_movements }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1248,
+        256
+      ],
+      "id": "0d166ddb-06dd-4842-805d-f58274da8f63",
+      "name": "Create a row3",
+      "credentials": {
+        "supabaseApi": {
+          "id": "imlvxhSeAHKTT6GZ",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://ugccreator-production.up.railway.app/generate",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer a6Z/q02u733KcIGPNEld61gcqyRMz1SEKXYiEsbzk+Q="
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n\"prompt\":\"{{ $('Basic LLM Chain').item.json.text }}\",\n\"reference_image_paths\":[\"https://lime-deliberate-nightingale-604.mypinata.cloud/ipfs/bafkreia3golkp3cdjqdtjbp2ty4defseylsta2tgnshkdlerihfg767axe\"],\n\"model\": \"veo-3.1-generate-preview\",\n\"aspect_ratio\": \"16:9\",\n\"resolution\": \"720p\",\n\"data_folder\": \"data\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1456,
+        256
+      ],
+      "id": "a97f472c-300a-4673-b63e-07a979fae83c",
+      "name": "HTTP Request5"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Generate a prompt with no markdown, no shortform in words and a complete no special characters just plain text to pass in as a prompt, It should include the following details:\n\nLocation:  {{ $('Split Out1').item.json.location }}\nCamera Movement: {{ $('Split Out1').item.json.camera_movements }}\nVisuals and Actions: {{ $('Split Out1').item.json.visuals_and_actions }}\nDialogue: {{ $('Split Out1').item.json.dialogue }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        1648,
+        560
+      ],
+      "id": "9178a61a-03a7-478d-8a03-3fa53a6f3555",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "amount": 20
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1872,
+        256
+      ],
+      "id": "85f15579-7b5e-406f-8c40-d2db1cef4799",
+      "name": "Wait1",
+      "webhookId": "4d927f57-ea58-4c1a-8971-c3c322fe2f28"
+    },
+    {
+      "parameters": {
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        2624,
+        512
+      ],
+      "id": "626d42d1-24a9-41f9-9fec-6c6ffd531e4d",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "E0B9jRZ2Y8lrZQX6",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1584,
+        768
+      ],
+      "id": "90505761-ec2f-40bd-9d5d-9af3a3362e48",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "sgalmtVNX5CB339B",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Create a row1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a row1": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Split Out1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out1": {
+      "main": [
+        [
+          {
+            "node": "Create a row3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a row3": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request5": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "28d235cb-f944-4156-971e-7b312417679c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8a1a150a80e08e96b5f5d7324795f933de4cccbd4ac8126e78371960a2fb3a94"
+  },
+  "id": "CCTbTKqGfDqoNCRX",
+  "tags": []
+}
